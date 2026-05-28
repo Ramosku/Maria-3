@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para María, mi enamorada ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f6d4d4,#f2c6c2,#eeb7b7);
+    overflow-y:auto;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+}
+
+/* Scroll bonito */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#d89c9c;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#f8e4e4;
+}
+
+/* Corazones */
+
+.corazon{
+    position:fixed;
+    color:white;
+    animation:flotar 6s linear infinite;
+    opacity:0.7;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes flotar{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120px) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Carta */
+
+.carta-container{
+    position:relative;
+    width:100%;
+    max-width:850px;
+    perspective:1200px;
+    z-index:2;
+}
+
+.carta{
+    position:relative;
+    width:100%;
+    min-height:600px;
+    transform-style:preserve-3d;
+    transition:1.2s;
+}
+
+.carta.abierta{
+    transform:rotateY(180deg);
+}
+
+/* Frente y atrás */
+
+.frente,
+.atras{
+    position:absolute;
+    width:100%;
+    min-height:600px;
+    backface-visibility:hidden;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.18);
+}
+
+/* Frente */
+
+.frente{
+    background:rgba(255,255,255,0.95);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.frente h1{
+    font-size:3rem;
+    color:#c97d7d;
+    margin-bottom:20px;
+}
+
+.frente p{
+    font-size:1.2rem;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.btn-abrir{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#d69a9a;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.btn-abrir:hover{
+    transform:scale(1.05);
+    background:#c98787;
+}
+
+/* Parte trasera */
+
+.atras{
+    background:rgba(255,255,255,0.97);
+    transform:rotateY(180deg);
+    padding:35px;
+    overflow-y:auto;
+}
+
+.titulo-carta{
+    text-align:center;
+    color:#c97d7d;
+    font-size:2.2rem;
+    margin-bottom:25px;
+}
+
+.contenido{
+    color:#555;
+    font-size:1.1rem;
+    line-height:2;
+    text-align:justify;
+    margin-bottom:35px;
+    white-space:normal;
+}
+
+/* Galería */
+
+.galeria{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.galeria img{
+    width:240px;
+    height:240px;
+    object-fit:cover;
+    border-radius:20px;
+    border:5px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.galeria img:hover{
+    transform:scale(1.04);
+}
+
+.firma{
+    margin-top:35px;
+    text-align:center;
+    color:#c97d7d;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .frente,
+    .atras{
+        min-height:700px;
+    }
+
+    .frente h1{
+        font-size:2rem;
+    }
+
+    .frente p{
+        font-size:1rem;
+    }
+
+    .titulo-carta{
+        font-size:1.7rem;
+    }
+
+    .contenido{
+        font-size:1rem;
+        line-height:1.8;
+        text-align:left;
+    }
+
+    .galeria{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .galeria img{
+        width:100%;
+        max-width:280px;
+        height:280px;
+    }
+
+    .btn-abrir{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="carta-container">
+
+    <div class="carta" id="carta">
+
+        <!-- Frente -->
+
+        <div class="frente">
+
+            <h1>Para María Mi enamorada❤️</h1>
+
+            <p>
+                Hay algo muy especial que quiero decirte...
+            </p>
+
+            <button class="btn-abrir" onclick="abrirCarta()">
+                Abrir Carta 💌
+            </button>
+
+        </div>
+
+        <!-- Atrás -->
+
+        <div class="atras" id="parteAtras">
+
+            <h2 class="titulo-carta">
+                Mi querida María ❤️
+            </h2>
+
+            <div class="contenido" id="mensaje"></div>
+
+            <div class="galeria">
+
+                <!-- CAMBIA LAS IMÁGENES -->
+                <img src="ella.jpg" alt="María">
+
+                <img src="nosotros.jpg" alt="Nosotros">
+
+            </div>
+
+            <div class="firma">
+                Te amo muchísimo ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Música -->
+
+<audio id="musica" loop>
+    <source src="Elvis Presley - Can't Help Falling in Love (Lyrics).mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+const texto = `
+María..Mi amor.. ❤️
+
+Quería hacer algo bonito para ti, algo que pudiera recordarte lo muchísimo que significas en mi vida. Desde que llegaste, todo comenzó a sentirse diferente. Tus mensajes, tu voz, tu sonrisa y cada momento contigo se volvieron parte de mis días favoritos.
+
+Gracias por acompañarme, por hacerme sentir feliz incluso en los momentos simples, y por regalarme recuerdos que siempre voy a guardar con muchísimo cariño.
+
+Quiero que nunca olvides lo importante que eres para mí, porque sinceramente no imagino mis días sin ti. Eres esa persona capaz de alegrarme con tan solo aparecer.
+
+Y aunque a veces no encuentre las palabras perfectas, quiero que sepas que mi amor por ti es completamente real y sincero.
+
+Te amo muchísimo María ❤️
+`;
+
+let i = 0;
+
+function escribirTexto(){
+
+    if(i < texto.length){
+
+        document.getElementById("mensaje").innerHTML += texto.charAt(i);
+
+        i++;
+
+        /* Hace scroll automático */
+
+        const contenedor = document.getElementById("parteAtras");
+
+        contenedor.scrollTop = contenedor.scrollHeight;
+
+        setTimeout(escribirTexto,35);
+    }
+}
+
+function abrirCarta(){
+
+    document.getElementById("carta").classList.add("abierta");
+
+    document.getElementById("musica").play();
+
+    if(i === 0){
+        escribirTexto();
+    }
+}
+
+/* Corazones */
+
+function crearCorazon(){
+
+    const corazon = document.createElement("div");
+
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML = "❤️";
+
+    corazon.style.left = Math.random() * 100 + "vw";
+
+    corazon.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },6000);
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
